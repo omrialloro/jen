@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7TGWMPDG5L"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7TGWMPDG5L');
+  </script>
+
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Jennifer Abessira is a visual artist. View her exhibitions, projects, press, and contact information.">
+  <title>Jennifer Abessira - Official Website</title>
+
+  <!-- Favicons -->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon-32.png" sizes="32x32">
+  <link rel="icon" href="/favicon-16.png" sizes="16x16">
+  <link rel="mask-icon" href="/safari-pinned-tab.svg" color="blue">
+  <meta name="theme-color" content="#1E66F5">
+
+  <!-- Structured data -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Jennifer Abessira",
+      "url": "https://jenabessira.com",
+      "sameAs": [
+        "https://www.instagram.com/jenniferabessira",
+        "https://www.artsy.net/artist/jennifer-abessira"
+      ],
+      "jobTitle": "Visual Artist",
+      "description": "Official website of visual artist Jennifer Abessira."
+    }
+  </script>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      width: 100%;
+      overflow-x: hidden;
+      position: relative;
+      background: white;
+      font-family: 'League Spartan', sans-serif;
+    }
+
+    @font-face {
+      font-family: 'League Spartan';
+      src: url('League_Spartan/static/LeagueSpartan-Medium.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    .vertical-strip {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      width: 70px;
+      height: 800px;
+      z-index: 1;
+    }
+
+    .left-strip {
+      left: 0;
+      background: red;
+      z-index: 10;
+    }
+
+    .right-strip {
+      right: 0;
+      background: blue;
+      z-index: 10;
+    }
+
+    .top-strip {
+      position: fixed;
+      top: 0;
+      height: 70px;
+      width: 100%;
+      margin: 0;
+      background: rgb(250,220,0);
+      z-index: 5;
+    }
+
+    .split {
+      position: absolute;
+      width: 80%;
+      height: 100%;
+      top: 70px;
+      overflow-x: hidden;
+    }
+
+    .right {
+      right: 0;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 10%;
+      box-sizing: border-box;
+      gap: 20px;
+    }
+
+    .right img {
+      margin-bottom: 100px;
+      height: auto;
+    }
+
+    .exhibitions {
+      position: absolute;
+      width: 300px;
+      top: 23%;
+      left: 8%;
+      z-index: 1;
+      color: black;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-x: hidden;
+    }
+
+    .menu-item {
+      position: relative;
+      cursor: pointer;
+      overflow-x: hidden;
+      overflow-y: hidden;
+    }
+
+    a {
+      text-decoration: none;
+      color: black;
+      font-size: 1.05em;
+      background-color: transparent;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .Name {
+      font-size: 1.4em;
+      font-weight: bold;
+      color: black;
+      text-decoration: none;
+    }
+
+    .submenu {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.2s ease-out;
+      flex-direction: column;
+      margin-left: 0;
+      margin-top: 5px;
+      background-color: transparent;
+      padding: 0;
+      list-style: none;
+      z-index: 999;
+      position: relative;
+      display: flex;
+    }
+
+    .submenu.show {
+      max-height: 500px;
+    }
+
+    .submenu a {
+      display: block;
+      padding: 4px 0;
+      font-size: 0.8em;
+      color: rgb(60,60,60);
+      overflow-wrap: anywhere;
+      word-break: break-word;
+      background-color: transparent;
+    }
+
+    .submenu a:first-child {
+      background-color: transparent !important;
+    }
+
+    .info {
+      position: relative;
+      color: black;
+      margin-top: 20px;
+      font-size: 1.05em;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .hamburger {
+      position: fixed;
+      top: 15px;
+      left: 45px;
+      width: 30px;
+      height: 24px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+      cursor: pointer;
+      z-index: 1000;
+    }
+
+    .hamburger div {
+      height: 4px;
+      background-color: black;
+      border-radius: 2px;
+    }
+
+    @media (max-width: 600px) {
+      .top-strip {
+        height: 70px;
+        width: 90%;
+      }
+      .vertical-strip {
+        width: 40px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="hamburger">
+    <div></div>
+    <div></div>
+    <div></div>
+  </div>
+
+  <div class="vertical-strip left-strip"></div>
+  <div class="vertical-strip right-strip"></div>
+  <div class="top-strip"></div>
+
+  <div class="split right"></div>
+
+  <div class="exhibitions">
+    <div style="margin-bottom: 20px;">
+      <a class="Name" href="index.html">Jennifer Abessira</a>
+
+      <div style="font-size: 0.75em; margin-top: 6px; margin-left: 3px;">
+        <a
+          href="Hagi Kenaan, Jennifer Abessira, The Intensity of Images, March 17, 2019.docx.pdf"
+          style="color: rgb(60,60,60); text-decoration: none; font-style: italic;"
+          target="_blank"
+        >
+          The Intensity of Images | text by Hagi Kenaan
+        </a>
+      </div>
+    </div>
+
+    <div class="menu-item">
+      <a onclick="toggleSubmenu('soloSub')" href="javascript:void(0)">Solo Exhibitions</a>
+      <div id="soloSub" class="submenu"></div>
+    </div>
+
+    <div class="menu-item">
+      <a onclick="toggleSubmenu('groupSub')" href="javascript:void(0)">Selected Group Exhibitions</a>
+      <div id="groupSub" class="submenu"></div>
+    </div>
+
+    <div class="menu-item">
+      <a onclick="toggleSubmenu('projectsSub')" href="javascript:void(0)">Selected Collaborations</a>
+      <div id="projectsSub" class="submenu"></div>
+    </div>
+
+    <a id="videos" class="menu-link" href="#videos">Videos</a>
+
+    <div class="info">
+      <a style="font-size: 0.9em; font-weight: 700;" class="menu-linkd" href="Jennifer Abessira CV.docx.pdf" target="_blank">CV</a>
+      <a style="font-size: 0.9em; font-weight: 700;" class="menu-linkd" href="PRESS.pdf" target="_blank">Press</a>
+      <a style="font-size: 0.9em; font-weight: 700;" class="menu-lindk" href="contact.html">Contact</a>
+      <a style="font-size: 0.9em; font-weight: 700;" class="menu-lindk" href="https://www.instagram.com/jenniferabessira/">Instagram</a>
+    </div>
+  </div>
+<script>
+  // ------------------------------
+  // GLOBALS
+  // ------------------------------
+  const rightDiv = document.querySelector(".split.right");
+  const hamburger = document.querySelector(".hamburger");
+  const exhibitions = document.querySelector(".exhibitions");
+
+  let data = {};
+  let slideshowTimer = null;
+  let currentInterval = 10000; // 10 seconds
+  // reused <img> for the slideshow
+  let slideshowImg = null;
+
+  const SECTION_KEYS = {
+    "Projects": "projects",
+    "Solo Exhibitions": "solo",
+    "Selected Group Exhibitions": "group",
+  };
+
+  const KEY_TO_SECTION = {
+    projects: { folderName: "Projects", dataKey: "projects" },
+    solo: { folderName: "Solo Exhibitions", dataKey: "Exhibitions" },
+    group: { folderName: "Selected Group Exhibitions", dataKey: "Group" },
+  };
+
+  // ------------------------------
+  // MOBILE / RESPONSIVE HELPERS
+  // ------------------------------
+  function isMobileBySize() {
+    return window.innerWidth <= 768; // typical mobile breakpoint
+  }
+
+  function applyMobileLayout() {
+    if (!rightDiv || !exhibitions) return;
+
+    if (isMobileBySize()) {
+      exhibitions.style.left = "18%";
+      rightDiv.style.width = "100%";
+      if (hamburger) hamburger.style.display = "flex";
+    } else {
+      exhibitions.style.left = "8%";
+      rightDiv.style.width = "80%";
+      if (hamburger) hamburger.style.display = "none";
+      exhibitions.style.display = "flex";
+    }
+  }
+
+  applyMobileLayout();
+  window.addEventListener("resize", applyMobileLayout);
+
+  if (hamburger) {
+    hamburger.addEventListener("click", () => {
+      if (exhibitions) exhibitions.style.display = "flex";
+      hamburger.style.display = "none";
+      clearRightDiv();
+    });
+  }
+
+  // ------------------------------
+  // BASIC HELPERS
+  // ------------------------------
+  function clearRightDiv() {
+    rightDiv.innerHTML = "";
+    rightDiv.scrollTop = 0;
+  }
+
+  function stopRandomSlideshow() {
+    clearInterval(slideshowTimer);
+    slideshowTimer = null;
+    slideshowImg = null;
+  }
+
+  function restartSlideshow() {
+    clearInterval(slideshowTimer);
+    slideshowTimer = setInterval(showRandomImage, currentInterval);
+  }
+
+  // highlight helpers (blue marking)
+  function resetAllHighlights() {
+    document.querySelectorAll(".submenu a, #videos").forEach(el => {
+      el.style.color = "";
+    });
+  }
+
+  function highlightElement(el) {
+    resetAllHighlights();
+    if (el) el.style.color = "blue";
+  }
+
+  // ------------------------------
+  // TOGGLE SUBMENUS
+  // ------------------------------
+  function toggleSubmenu(id) {
+    const submenus = document.querySelectorAll(".submenu");
+    submenus.forEach(menu => {
+      if (menu.id === id) {
+        menu.classList.toggle("show");
+      } else {
+        menu.classList.remove("show");
+      }
+    });
+    // when toggling menus we don't force highlight reset, so user selection remains
+  }
+
+  // ------------------------------
+  // RANDOM IMAGE PICKER
+  // ------------------------------
+  function getRandomImageWithPath(data) {
+    const collections = [
+      ...data.projects.map(p => ({ folderName: "Projects", ...p })),
+      ...data.Exhibitions.map(e => ({ folderName: "Solo Exhibitions", ...e })),
+      ...data.Group.map(g => ({ folderName: "Selected Group Exhibitions", ...g })),
+    ].filter(entry => entry.imagesUrls && entry.imagesUrls.length > 0);
+
+    if (!collections.length) return null;
+
+    const randomCollection =
+      collections[Math.floor(Math.random() * collections.length)];
+    const randomImage =
+      randomCollection.imagesUrls[
+        Math.floor(Math.random() * randomCollection.imagesUrls.length)
+      ];
+
+    return {
+      folderName: randomCollection.folderName,
+      title: randomCollection.title,
+      file: randomImage,
+    };
+  }
+
+  // ------------------------------
+  // RANDOM SLIDESHOW
+  // ------------------------------
+  function showRandomImage() {
+    const imgData = getRandomImageWithPath(data);
+    if (!imgData) return;
+
+    const fullUrl = `${imgData.folderName}/${imgData.title}/${imgData.file}`;
+
+    if (!slideshowImg) {
+      clearRightDiv();
+
+      slideshowImg = document.createElement("img");
+      slideshowImg.style.cursor = "pointer";
+      slideshowImg.style.marginBottom = "100px";
+
+      slideshowImg.addEventListener("mouseenter", () => {
+        currentInterval = 200;
+        restartSlideshow();
+      });
+
+      slideshowImg.addEventListener("mouseleave", () => {
+        currentInterval = 10000;
+        restartSlideshow();
+      });
+
+      rightDiv.appendChild(slideshowImg);
+    }
+
+    slideshowImg.src = fullUrl;
+
+    slideshowImg.addEventListener("load", () => {
+      slideshowImg.style.maxWidth = "none";
+      slideshowImg.style.width =
+        slideshowImg.naturalWidth > slideshowImg.naturalHeight ? "80%" : "50%";
+      slideshowImg.style.height = "auto";
+    });
+  }
+
+  function startRandomSlideshow() {
+    clearInterval(slideshowTimer);
+    currentInterval = 10000;
+    showRandomImage();
+    slideshowTimer = setInterval(showRandomImage, currentInterval);
+    resetAllHighlights(); // homepage: no item is “selected”
+  }
+
+  // ------------------------------
+  // SECTION BUILDER
+  // ------------------------------
+  function prepareSection(folderName, element, dataArray) {
+    if (!element || !Array.isArray(dataArray)) return;
+
+    element.innerHTML = "";
+
+    dataArray.forEach((item, index) => {
+      const a = document.createElement("a");
+      a.textContent = item.title;
+      a.id = folderName + index;
+
+      const sectionKey = SECTION_KEYS[folderName];
+      a.href = sectionKey ? `#${sectionKey}/${index}` : "javascript:void(0)";
+
+      element.appendChild(a);
+
+      a.onclick = function (e) {
+        e.preventDefault();
+        stopRandomSlideshow();
+
+        // Mobile behavior: hide menu, show hamburger
+        if (isMobileBySize()) {
+          if (exhibitions) exhibitions.style.display = "none";
+          if (hamburger) hamburger.style.display = "flex";
+        }
+
+        if (sectionKey) {
+          const newHash = `#${sectionKey}/${index}`;
+          if (location.hash !== newHash) {
+            history.pushState(null, "", newHash);
+          }
+        }
+
+        clearRightDiv();
+        highlightElement(a); // 🔵 blue marking on selected link
+
+        const { title, place, year, imagesUrls, videos, pdf } = dataArray[index];
+
+        if (title) {
+          const t = document.createElement("div");
+          t.textContent = year ? `${title} | ${year}` : title;
+          t.style.fontSize = "0.9em";
+          t.style.marginBottom = "1px";
+                 if(isMobileBySize()){
+          t.style.width = '250px';
+
+
+        }
+          rightDiv.appendChild(t);
+        }
+
+        if (place) {
+          const p = document.createElement("div");
+          p.textContent = place;
+          p.style.marginBottom = "40px";
+          p.style.fontSize = "0.9em";
+                if(isMobileBySize()){
+          p.style.width = '250px'
+
+        }
+          rightDiv.appendChild(p);
+        }
+
+        if (pdf) {
+          const link = document.createElement("a");
+          link.href = `${folderName}/${title}/${pdf}`;
+          link.target = "_blank";
+          link.textContent = pdf.replace(/\.pdf$/i, "");
+          link.style.color = "blue";
+          link.style.fontSize = "0.9em";
+          rightDiv.appendChild(link);
+        }
+
+        if (Array.isArray(imagesUrls)) {
+          imagesUrls.forEach(path => {
+            const fullUrl = `${folderName}/${title}/${path}`;
+            const img = document.createElement("img");
+
+            img.src = fullUrl;
+            img.style.display = "block";
+            img.style.marginBottom = "100px";
+            img.style.cursor = "pointer";
+
+            img.addEventListener("load", () => {
+              img.style.maxWidth = "none";
+              img.style.width =
+                img.naturalWidth > img.naturalHeight ? "80%" : "50%";
+              img.style.height = "auto";
+            });
+
+            img.onclick = () => window.open(fullUrl, "_blank");
+            rightDiv.appendChild(img);
+          });
+        }
+
+        if (Array.isArray(videos)) {
+          videos.forEach(el => {
+            const frame = document.createElement("iframe");
+            frame.style.width = "100%";
+            frame.style.aspectRatio = "16/9";
+            frame.style.marginBottom = "100px";
+            frame.allowFullscreen = true;
+
+            const vimeoMatch = el.url.match(/vimeo\.com\/(\d+)/);
+            const youtubeMatch = el.url.match(/(?:v=|youtu\.be\/)([^&]+)/);
+
+            if (vimeoMatch) {
+              frame.src = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+            } else if (youtubeMatch) {
+              frame.src = `https://www.youtube-nocookie.com/embed/${youtubeMatch[1]}`;
+            }
+
+            rightDiv.appendChild(frame);
+          });
+        }
+      };
+    });
+  }
+
+  // ------------------------------
+  // VIDEO SECTION
+  // ------------------------------
+  function showVideosSection(videos) {
+    stopRandomSlideshow();
+    clearRightDiv();
+
+    // Mobile: hide menu, show hamburger
+    if (isMobileBySize()) {
+      if (exhibitions) exhibitions.style.display = "none";
+      if (hamburger) hamburger.style.display = "flex";
+    }
+
+    const videosBtn = document.getElementById("videos");
+    highlightElement(videosBtn); // 🔵 mark Videos when active
+
+    if (!Array.isArray(videos) || videos.length === 0) {
+      rightDiv.textContent = "No videos yet.";
+      return;
+    }
+
+    videos.forEach(url => {
+      const frame = document.createElement("iframe");
+      frame.style.width = "100%";
+      frame.style.aspectRatio = "16/9";
+      frame.style.marginBottom = "100px";
+
+      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
+      const yMatch = url.match(/(?:v=|youtu\.be\/)([^&]+)/);
+
+      if (vimeoMatch) {
+        frame.src = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
+      } else if (yMatch) {
+        frame.src = `https://www.youtube-nocookie.com/embed/${yMatch[1]}`;
+      }
+
+      rightDiv.appendChild(frame);
+    });
+  }
+
+  // ------------------------------
+  // HASH ROUTING
+  // ------------------------------
+  function openFromHash() {
+    const hash = location.hash.slice(1); // remove '#'
+    if (!hash) {
+      startRandomSlideshow();
+      return;
+    }
+
+    if (hash === "videos") {
+      showVideosSection(data.videos || []);
+      return;
+    }
+
+    const [sectionKey, indexStr] = hash.split("/");
+    const info = KEY_TO_SECTION[sectionKey];
+    if (!info) {
+      startRandomSlideshow();
+      return;
+    }
+
+    const index = parseInt(indexStr, 10);
+    const id = info.folderName + index;
+    const link = document.getElementById(id);
+    if (link) link.click();
+  }
+
+  window.addEventListener("hashchange", openFromHash);
+
+  // ------------------------------
+  // INIT — LOAD DATA.JSON
+  // ------------------------------
+  fetch("data.json")
+    .then(res => res.json())
+    .then(json => {
+      data = json;
+
+      prepareSection("Projects", document.getElementById("projectsSub"), data.projects);
+      prepareSection("Solo Exhibitions", document.getElementById("soloSub"), data.Exhibitions);
+      prepareSection("Selected Group Exhibitions", document.getElementById("groupSub"), data.Group);
+
+      const videosBtn = document.getElementById("videos");
+      if (videosBtn) {
+        videosBtn.onclick = (e) => {
+          e.preventDefault();
+          history.pushState(null, "", "#videos");
+          showVideosSection(data.videos || []);
+        };
+      }
+      if(!isMobileBySize()){
+              openFromHash();
+
+      }
+
+    })
+    .catch(err => console.log("Failed loading data.json", err));
+</script>
+
+
+</body>
+</html>

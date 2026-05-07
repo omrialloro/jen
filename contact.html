@@ -1,0 +1,137 @@
+<!-- 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Contact</title>
+  <style>
+        @font-face {
+      font-family: 'League Spartan';
+      src: url('League_Spartan/static/LeagueSpartan-Bold.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: white;
+    }
+
+    .photo-box {
+      background: url('LE SUNSET.jpg') no-repeat center center;
+      background-size: 100% 100%;
+      width: 35vw;
+      height: 50vw;
+      position: relative;
+    }
+
+    .photo-text {
+      position: absolute;
+      top: 250px;
+      font-family:  'League Spartan';
+      left: 120px;
+      margin: 10px;
+      color: rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      /* display: flex; */
+      padding: 8px 12px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="photo-box">
+    <div class="photo-text">    
+      <a href="mailto:Jenabessira@gmail.com" 
+         style="color: black; text-decoration: none; display: block;">
+         Jenabessira@gmail.com
+      </a>
+    </div>
+    
+
+  </div>
+</body>
+</html> -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact</title>
+  <style>
+    @font-face {
+      font-family: 'League Spartan';
+      src: url('League_Spartan/static/LeagueSpartan-Bold.ttf') format('truetype');
+      font-weight: normal;
+      font-style: normal;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: white;
+    }
+
+    .photo-box {
+      background: url('LE SUNSET.jpg') no-repeat center center;
+      background-size: 100% 100%;
+      width: 35vw;
+      height: 50vw;
+      position: relative;
+    }
+
+    .photo-text {
+      position: absolute;
+      top: 280px;
+      left: 120px;
+      font-family: 'League Spartan';
+      margin: 10px;
+      color: rgba(0,0,0,0.8);
+      display: flex;
+      flex-direction: column;
+      padding: 8px 12px;
+      font-size: 16px;
+    }
+
+    /* Mobile: double the size */
+    @media (max-width: 768px), (hover: none) and (pointer: coarse) {
+      .photo-box {
+      width: 70vw;
+      height: 100vw;
+
+      display: flex;              /* flex only on mobile */
+      justify-content: center;
+      align-items: center;
+    }
+
+    .photo-text {
+      position: static;           /* cancel absolute */
+      margin: 0;
+      text-align: center;
+    }
+    }
+  </style>
+</head>
+<body>
+  <div class="photo-box">
+    <div class="photo-text">
+      <a href="mailto:Jenabessira@gmail.com"
+         style="color: black; text-decoration: none; display: block;">
+        Jenabessira@gmail.com
+      </a>
+    </div>
+  </div>
+</body>
+</html>

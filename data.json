@@ -1,0 +1,388 @@
+{
+  "title": "Jennifer Abessira",
+  "projects": [ {"title":"NYX Herzliya","place":"NYX Hotel, Herzliya","year":"2019","imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg"]
+
+  }, {"title":"Xray","place":"Summer Campaign","year":"2014","imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg","26.jpg","27.jpg","28.jpg","29.jpg","30.jpg","31.jpg","32.jpg","33.jpg","34.jpg","35.jpg","36.jpg","37.jpg","38.jpg","39.jpg","40.jpg","41.jpg","42.jpg","43.jpg","44.jpg","45.jpg"]
+
+  
+  },{"title":"Fabric Hotel","place":"Site Specific project for all the hotel rooms","year":"2018","imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg","26.jpg","27.jpg","28.jpg","29.jpg","30.jpg","31.jpg","32.jpg"]
+  },{"title":"Jonas Mekas Retrospective","place":"Poster for Jonas Mekas 1st retrospective in Israel","year":"2022","imagesUrls":["JONAS MEKAS POSTER.jpg"
+
+  ]},{"title":"Maison Kitsune","place":"Summer Artist","year":"2017","imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"]
+
+  },
+  {
+    "title": "University, book with Guy Yanai",
+    "place": "Published by Possibility of a Book, Sommer Gallery, Tel Aviv",
+    "year": "2011",
+    "videos":[{"tile":"","url":"https://vimeo.com/21590888"}],
+    "imagesUrls": [
+
+    ]
+  },{"title":"Photography and its Shadow by Hagi Kenaan","place":"Stanford University Press","year":"2020","pdf":"Photography and its Shadow by Hagi Kenaan published by Stanford University Press 2020.pdf"
+  
+
+  
+}
+,{"title":"La Musique","place":"Album Covers","year":"","imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg"]
+
+  
+  }
+  
+  ],
+  "Exhibitions": [
+    {
+      "title": "The Refusal To Say Goodbye",
+      "place": "The Artists Residence Herzlyia Curated by Ran Kasmy Ilan",
+      "year": "2025",
+      "pdf":"Text by Ran Kasmy Ilan.pdf",
+      "videos": [{"title":"","url":"https://www.youtube.com/watch?v=JGn9RbamItU"}],
+      "imagesUrls":["1.gif","1.Map.jpg",
+        "1.jpg", "2.jpg", "3.jpg", "4.jpg", "5.jpg", "6.jpg", "7.jpg", "8.jpg", "9.jpg",
+        "10.jpg", "11.jpg", "12.jpg", "13.jpg", "14.jpg", "15.jpg", "16.jpg", "17.jpg", "18.jpg",
+        "19.jpg", "20.jpg", "21.jpg", "22.jpg", "23.jpg", "24 You are not an artist photographer, you are an artist of references.jpg",
+        "25 Fast.jpeg",
+        "26.Blind Times, Blue Time.jpg",
+        "27 Papa Jacques Forever.jpg",
+        "28 In 30 years you'll think it's beautiful.jpg",
+        "29 The air and space between and around the words.jpg",
+        "30 When I want to sleep with someone, I tell him I dreamed about him.jpg",
+        "31 Death to Netflix.jpg",
+        "32 Nothing is personal.jpg",
+        "33 Every mistake is really worth a try.jpg",
+        "34 I've always demanded more from the sunset . jpg.jpg",
+        "35 Let It Fall.jpg",
+        "36 Put your hand in your pocket in time.jpg",
+        "37 Time Is a Bitch.jpeg",
+        "38 Classique = Moderne.jpg",
+        "39 The soudtrack invented the silence. jpg.jpg",
+        "40 I am free, this is why i am lost.jpeg",
+        "41 Finally We Are No One.jpg",
+        "42 Burn down your bunker.jpg",
+        "43 In the end, we cling to a few images that acompany us throughout our lives.jpg",
+        "44 Sometimes bad electronic music sounds like Bezeq's stanby music.jpg",
+        "45 To live in the hearts of those we love is not to die.jpg",
+        "46 To speak only with other people's words, that's what I would like. That must be freedom.\".jpg",
+        "47 Everything is personal.jpg",
+        "48 HoWhy.jpg",
+        "49 Invisible things are the only realities.jpg",
+        "50 Life is a horizontal fall.jpg",
+        "51 I Miss Avner Ben Gal on Facebook.jpg",
+        "52 I never had Wolt or Get Taxi.jpg",
+        "53 When I'm comfortable, I'm uncomfortable.jpg",
+        "54 Slow.jpg",
+        "55 Living In One Room | Blue Version .jpeg",
+        "56 Untitled 1.jpg",
+        "57 Untitled 2.jpg",
+        "58 Untitled 3.jpg",
+        "59 Gallery talk with Prof. Hagi Kenaan .jpg"
+      ]
+    },
+    {
+      "title": "What is the Use of a Book Without Pictures, Tel Aviv Central Public Library",
+      "place": "Tel Aviv Central Public Library in collaboration with FireFlies Project",
+      "year": "2023",
+      "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg"]
+
+    }
+    ,
+    {
+      "title": "My Bauhaus Is Better Than Yours",
+      "place": "Beit Hanna Harabi, Tel Aviv, Site specific project",
+      "year": "2022",
+      "pdf":"Text by Hagi Kenaan.pdf",
+      "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg","26.jpg","27.jpg","28.jpg","29.jpg","30.jpg","31.jpg","32.jpg","33.jpg","34.jpg","35.jpg","36.jpg","37.jpg","38.jpg","39.jpg","40.jpg","41.jpg","42.jpg","43.jpg","44.jpg","45.jpg","46.jpg"]
+
+    }
+    ,
+    {
+      "title": "The Queen's Platinum Jubilee",
+      "place": "Public project commissioned by The Crown Estate in collaboration with MTArt Agency, St. James Market Pavillion, London",
+      "year": "2022",
+      "imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg"]
+
+    }
+    ,
+    {
+      "title": "Notre Tourisme",
+      "place": "The French Institute, Tel Aviv With Julien Donada",
+      "year": "2022",
+      "pdf":"Catalogue.pdf",
+      "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg","26.jpg","27.jpg","28.jpg","29.jpg","30.jpg","31.jpg","32.jpg","33.jpg","34.jpg","35.jpg","36.jpg","37.jpg"]
+
+    }
+    ,
+    {
+      "title": "SoFun",
+      "place": "The Artists House Tel aviv, with Eitan Bartal",
+      "year": "2021",
+      "pdf":"text.docx.pdf",
+      "imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg"]
+
+    }
+    ,
+    {
+      "title": "The Intensity of Images",
+      "place": "St. James Market, London, in collaboration with MTArt Agency",
+      "year": "2021",
+      "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg"]
+
+      
+      
+    },
+    {
+      "title": "reGeneration 4 Musée de l’Elysée",
+      "place": "Musée de l’Elysée, Lausanne",
+      "year": "2020",
+      "pdf":"catalogue.pdf",
+      "imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg"]
+
+    },
+    {
+      "title": "Don't Think Twice",
+      "place": "The London Bridge Station, London, in collaboration with MTArt Agency",
+      "year": "2017",
+      "videos": [{"title":"","url":"https://vimeo.com/255771421"}],
+      "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg"]
+
+      
+    },
+
+    {
+      "title": "La Tangente, The Impossible Project, Paris",
+      "place": "The Impossible Project, Paris",
+      "year": "2016",
+      "pdf":"Text by Laura Schwartz.pdf",
+      "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg"]
+
+    }
+    ,
+    {
+      "title": "It Takes Time To Become Young",
+      "place": "Hamidrasha Gallery, Tel Aviv with Amitay Ring Curated by Boaz Arad",
+      "year": "2016",
+      "imagesUrls":["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg","26.jpg","27.jpg","28.jpg","29.jpg","30.jpg"]
+
+    },
+    
+
+    {
+      "title": "MFA Bezalel ; Alone Together",
+      "place": "MFA, Tel Aviv",
+      "year": "2015",
+      "pdf":"ALONE TOGETHER by Eli Petel.docx",
+      "imagesUrls": [
+        "_MG_5639.jpg",
+        "_MG_5643.jpg",
+        "_MG_5653.jpg",
+        "_MG_5672.jpg",
+        "_MG_5673.jpg",
+        "_MG_5676.jpg",
+        "_MG_5678.jpg",
+        "_MG_5679.jpg",
+        "_MG_5680.jpg",
+        "_MG_5681.jpg",
+        "_MG_5687.jpg",
+        "_MG_5689.jpg",
+        "_MG_5691.jpg",
+        "_MG_5694.jpg",
+        "_MG_5696.jpg"
+      ]
+    }
+    ,
+
+    {
+      "title": "We Live As We Dream ; Alone",
+      "place": "ArtStation Gallery, Tel Aviv",
+      "year": "2014",
+      "pdf":"Text.docx.pdf",
+      "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg","10.jpg","11.jpg","12.jpg","13.jpg","14.jpg","15.jpg","16.jpg","17.jpg","18.jpg","19.jpg","20.jpg","21.jpg","22.jpg","23.jpg","24.jpg","25.jpg","26.jpg","27.jpg","28.jpg","29.jpg","30.jpg","31.jpg","32.jpg","33.jpg","34.jpg","35.jpg","36.jpg","37.jpg","38.jpg","39.jpg","40.jpg","41.jpg","42.jpg","43.jpg","44.jpg","45.jpg","46.jpg","47.jpg","48.jpg","49.jpg","50.jpg"]
+
+    },
+    {
+      "title": "Elastique",
+      "place": "Indie Gallery, Tel Aviv, Curated by Boaz Aharonovitch",
+      "year": "",
+      "imagesUrls": [
+        "1.jpg",
+        "2.jpg",
+        "3.jpg",
+        "4.jpg",
+        "5.jpg",
+        "6.jpg",
+        "7.jpg"
+      ]
+    }
+    
+  ],
+  "Group": 
+  [  {
+    "title": "Bless",
+    "place": "JCC Manhattan, New York, Curated by Shenkar Design Archive & 3X3 Active Gallery",
+    "year": "2022",
+    "pdf":"Catalogue.pdf",
+    "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg"]
+
+  },
+  {
+    "title": "Primun Non Nocere",
+    "place": "Minshar School of Art, Tel Aviv",
+    "year": "2020",
+    "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg"]
+  },
+    
+
+  {
+    "title": "Print Screen Festival",
+    "place": "Design Museum Holon",
+    "year": "2018",
+    "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg","8.jpg","9.jpg"]
+  }
+  ,
+
+    {
+    "title": "Always Duty Free",
+    "place": "The Artists Residense Herzlyia",
+    "year": "2018",
+    "imagesUrls": ["1.gif","2.jpg","3.jpg","4.jpg"]
+  },
+
+  {
+    "title": "Nothing Perishes",
+    "place": "Soho Revue Gallery, London",
+    "year": "2015",
+    "pdf":"Catalogue.pdf",
+    "imagesUrls": ["1.jpg","2.jpg","3.jpg"]
+  },{
+    "title": "Irreconcilable",
+    "place": "Spaceship at Hayarkon 70, Tel Aviv",
+    "year": "2012",
+    "pdf":"Catalogue.pdf",
+    "imagesUrls": ["1.jpg","2.jpg","3.jpg","4.jpg","5.jpg","6.jpg","7.jpg"]
+  }
+
+  
+
+],
+  "press":[
+    {
+      "title": "Haaretz, Galleria weekend Supplement, Artist Portrait",
+      "url": "https://www.haaretz.co.il/gallery/galleryfriday/2025-06-05/ty-article-magazine/.highlight/00000197-3569-d079-ab97-756de3de0000"
+    },
+    {
+      "title": "This Time, Issue 7, Van Leer Institute Jerusalem",
+      "url": "https://www.haaretz.co.il/gallery/art/artreview/2022-03-24/ty-article-magazine/.highlight/00000180-5ba5-d718-afd9-dfbd847a0000"
+    },
+    {
+      "title": "Haaretz about “Notre Tourisme’",
+      "url": "https://www.haaretz.co.il/gallery/art/.premium-MAGAZINE-1.9690140"
+    },
+    {
+      "title": "Haaretz for Yom HaShoah",
+      "url": "https://www.haaretz.co.il/gallery/art/.premium-MAGAZINE-1.9444220"
+    },
+    {
+      "title": "Haaretz about “The Intensity of Images” public project in London",
+      "url": "https://www.prtfl.co.il/archives/124290"
+    },
+    {
+      "title": "Portfolio",
+      "url": "http://timeout.co.il/%D7%94%D7%97%D7%99%D7%99%D7%9D-%D7%94%D7%99%D7%A4%D7%99%D7%9D/%D7%A2%D7%99%D7%A6%D7%95%D7%91-%D7%90%D7%93%D7%A8%D7%99%D7%9B%D7%9C%D7%95%D7%AA/%D7%92%D7%A0%D7%99%D7%A4%D7%A8-%D7%90%D7%91%D7%A1%D7%99%D7%A8%D7%94-%D7%90%D7%97%D7%95%D7%95%D7%AA-%D7%A4%D7%AA%D7%99%D7%AA%D7%99-%D7%94%D7%A9%D7%9C%D7%92"
+    },
+    {
+      "title": "Time Out Tel Aviv",
+      "url": "http://f3fe425f0000"
+    },
+    {
+      "title": "Haaretz about “It Takes Time To Become Young”",
+      "url": "http://www.dazeddigital.com/artsandculture/article/24368/1/soho-revue-london-new-gallery"
+    },
+    {
+      "title": "Dazed Digital on the new gallery Soho Revue",
+      "url": "http://itayblaish.telavivian.com/2014/08/21/we-live-as-we-dream-alone-jennifer-abessira/"
+    },
+    {
+      "title": "TelAvivian | Review of “We Live As We Dream - Alone”",
+      "url": "http://superarchitects.tumblr.com/post/92060545109/jennifer-abessira-exhibition-opening"
+    },
+    {
+      "title": "Super Architects",
+      "url": "http://www.haaretz.co.il/gallery/art/artreview/.premium-1.2362859"
+    },
+    {
+      "title": "Haaretz  | Review of “We Live As We Dream - Alone”",
+      "url": "https://coolhunting.com/culture/jennifer-abessira-artstation-gallery/"
+    },
+    {
+      "title": "Cool Hunting",
+      "url": "https://fadmagazine.com/2014/07/08/go-see-jennifer-abessira-s-solo-show-art-station-in-tel-aviv/"
+    },
+    {
+      "title": "FAD | About “We Live As We Dream - Alone”",
+      "url": "http://timeout.co.il/%D7%AA%D7%A8%D7%91%D7%95%D7%AA/%D7%90%D7%9E%D7%A0%D7%95%D7%AA/%D7%92%D7%A0%D7%99%D7%A4%D7%A8-%D7%90%D7%91%D7%A1%D7%99%D7%A8%D7%94"
+    },
+    {
+      "title": "Time Out Tel Aviv | About “We Live As We Dream - Alone”",
+      "url": "http://www.dmh.org.il/urbanshade/?gVq=ED"
+    },
+    {
+      "title": "Design Museum Holon | Urban Shade",
+      "url": "https://timeout.co.il/%D7%94%D7%A0%D7%A1%D7%99%D7%9B%D7%94-%D7%A2%D7%9D-%D7%94%D7%A2%D7%93%D7%A9%D7%94-2/"
+    },
+    {
+      "title": "Time Out Tel Aviv | About my campaign for Xray Eyewear",
+      "url": "http://timeout.co.il/%D7%90%D7%A0%D7%A9%D7%99%D7%9D/%D7%9E%D7%A2%D7%95%D7%A8%D7%A8%D7%99-%D7%94%D7%A9%D7%A8%D7%90%D7%94/%D7%9E%D7%A2%D7%95%D7%A8%D7%A8%D7%99-%D7%94%D7%A9%D7%A8%D7%90%D7%94-%D7%99%D7%A6%D7%99%D7%A8%D7%AA%D7%99%D7%99%D7%9D"
+    },
+    {
+      "title": "Most inspiring people of Tel Aviv | Time Out Tel Aviv",
+      "url": "http://www.huffingtonpost.fr/david-kanner/elections-en-israel-etgar-keret_b_2521856.html"
+    },
+    {
+      "title": "SPLEEN Issue #01",
+      "url": "http://kopito.elle.se/jennifer-abessira/"
+    },
+    {
+      "title": "The Huffington Post",
+      "url": "http://www.ignant.de/2012/08/23/jennifer-abessira/"
+    },
+    {
+      "title": "ELLE Sweden",
+      "url": "http://artgalleriesintelaviv.com/2012/07/elastique-by-jennifer-abessira/"
+    },
+    {
+      "title": "IGNANT",
+      "url": "https://www.ohsoarty.com/blog/tag/artsy"
+    },
+    {
+      "title": "Art Galleries in Tel Aviv",
+      "url": "http://pairoflegs.tumblr.com/post/59713181780/pair-of-legs-visiting-tel-aviv-israel-hosted-by"
+    },
+    {
+      "title": "Oh So Arty",
+      "url": "http://www.domusweb.it/it/news/a-taste-exhibition"
+    },
+    {
+      "title": "Pair Of Legs project",
+      "url": "https://www.makorrishon.co.il/nrg/online/55/ART2/371/453.html"
+    },
+    {
+      "title": "Domus",
+      "url": "http://www.haaretz.co.il/gallery/art/1.1705248"
+    }
+  ],
+  "videos": ["https://vimeo.com/422494310",
+    "https://vimeo.com/1104908818",
+    "https://vimeo.com/1104908856",
+    "https://vimeo.com/418455786",
+    "https://vimeo.com/1104905372",
+    "https://www.instagram.com/p/DLnJArmNVZl/?hl=en",
+    "https://vimeo.com/1107419735",
+    "https://vimeo.com/1109310464",
+    "https://vimeo.com/1109309698",
+    "https://vimeo.com/418448250",
+    "https://vimeo.com/1107423715",
+    "https://vimeo.com/407480658"
+  ]
+}
+
+
