@@ -291,9 +291,13 @@
 
   let data = {};
   let slideshowTimer = null;
-  let currentInterval = 10000; // 10 seconds
+  const SLIDE_INTERVAL = 3000; // 3 seconds
+  let currentInterval = SLIDE_INTERVAL;
   // reused <img> for the slideshow
   let slideshowImg = null;
+  // latest Instagram posts (instagram/feed.json); empty = fall back to the site images
+  let instagramPosts = [];
+  let instagramIndex = 0;
 
   const SECTION_KEYS = {
     "Projects": "projects",
@@ -415,11 +419,38 @@
   // ------------------------------
   // RANDOM SLIDESHOW
   // ------------------------------
-  function showRandomImage() {
-    const imgData = getRandomImageWithPath(data);
-    if (!imgData) return;
+  function shuffle(list) {
+    for (let i = list.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [list[i], list[j]] = [list[j], list[i]];
+    }
+    return list;
+  }
 
-    const fullUrl = `${imgData.folderName}/${imgData.title}/${imgData.file}`;
+  function showRandomImage() {
+    let fullUrl;
+    let link = "";
+
+    if (instagramPosts.length) {
+      // Instagram posts in a random order: every image is shown once per round,
+      // and a new round never starts with the image that has just been shown
+      if (instagramIndex >= instagramPosts.length) {
+        const last = instagramPosts[instagramPosts.length - 1];
+        shuffle(instagramPosts);
+        if (instagramPosts.length > 1 && instagramPosts[0] === last) {
+          instagramPosts.push(instagramPosts.shift());
+        }
+        instagramIndex = 0;
+      }
+      const post = instagramPosts[instagramIndex];
+      instagramIndex++;
+      fullUrl = post.image;
+      link = post.permalink || "";
+    } else {
+      const imgData = getRandomImageWithPath(data);
+      if (!imgData) return;
+      fullUrl = `${imgData.folderName}/${imgData.title}/${imgData.file}`;
+    }
 
     if (!slideshowImg) {
       clearRightDiv();
@@ -428,32 +459,31 @@
       slideshowImg.style.cursor = "pointer";
       slideshowImg.style.marginBottom = "100px";
 
-      slideshowImg.addEventListener("mouseenter", () => {
-        currentInterval = 200;
-        restartSlideshow();
+      // whole image, never cropped: only the width changes with the orientation
+      const img = slideshowImg;
+      img.addEventListener("load", () => {
+        img.style.maxWidth = "none";
+        img.style.width = img.naturalWidth > img.naturalHeight ? "80%" : "50%";
+        img.style.height = "auto";
       });
 
-      slideshowImg.addEventListener("mouseleave", () => {
-        currentInterval = 10000;
-        restartSlideshow();
+      img.addEventListener("click", () => {
+        if (img.dataset.link) window.open(img.dataset.link, "_blank", "noopener");
       });
 
       rightDiv.appendChild(slideshowImg);
     }
 
+    slideshowImg.dataset.link = link;
+    slideshowImg.alt = link ? "Jennifer Abessira on Instagram" : "";
     slideshowImg.src = fullUrl;
-
-    slideshowImg.addEventListener("load", () => {
-      slideshowImg.style.maxWidth = "none";
-      slideshowImg.style.width =
-        slideshowImg.naturalWidth > slideshowImg.naturalHeight ? "80%" : "50%";
-      slideshowImg.style.height = "auto";
-    });
   }
 
   function startRandomSlideshow() {
     clearInterval(slideshowTimer);
-    currentInterval = 10000;
+    currentInterval = SLIDE_INTERVAL;
+    shuffle(instagramPosts);
+    instagramIndex = 0;
     showRandomImage();
     slideshowTimer = setInterval(showRandomImage, currentInterval);
     resetAllHighlights(); // homepage: no item is “selected”
@@ -653,10 +683,16 @@
   // ------------------------------
   // INIT — LOAD DATA.JSON
   // ------------------------------
-  fetch("data.json")
-    .then(res => res.json())
-    .then(json => {
+  // instagram/feed.json is optional: without it the slideshow uses the site images
+  const instagramFeed = fetch("instagram/feed.json", { cache: "no-cache" })
+    .then(res => (res.ok ? res.json() : null))
+    .then(feed => (feed && Array.isArray(feed.posts) ? feed.posts.filter(p => p && p.image) : []))
+    .catch(() => []);
+
+  Promise.all([fetch("data.json").then(res => res.json()), instagramFeed])
+    .then(([json, posts]) => {
       data = json;
+      instagramPosts = posts;
 
       prepareSection("Projects", document.getElementById("projectsSub"), data.projects);
       prepareSection("Solo Exhibitions", document.getElementById("soloSub"), data.Exhibitions);
