@@ -64,7 +64,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Contact</title>
+  <meta name="description" content="Contact visual artist Jennifer Abessira: email, Instagram and Facebook.">
+  <title>Contact - Jennifer Abessira</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
     @font-face {
       font-family: 'League Spartan';
@@ -92,45 +94,48 @@
       position: relative;
     }
 
+    /* links sit in the sky, just above the horizon of the photo */
     .photo-text {
       position: absolute;
-      top: 280px;
-      left: 120px;
+      left: 0;
+      right: 0;
+      bottom: 53%;
       font-family: 'League Spartan';
-      margin: 10px;
-      color: rgba(0,0,0,0.8);
       display: flex;
       flex-direction: column;
-      padding: 8px 12px;
-      font-size: 16px;
+      align-items: center;
+      gap: 0.55em;
+      font-size: clamp(14px, 1.25vw, 20px);
+    }
+
+    .photo-text a {
+      color: black;
+      text-decoration: none;
+    }
+
+    .photo-text a:hover {
+      text-decoration: underline;
     }
 
     /* Mobile: double the size */
     @media (max-width: 768px), (hover: none) and (pointer: coarse) {
       .photo-box {
-      width: 70vw;
-      height: 100vw;
+        width: 70vw;
+        height: 100vw;
+      }
 
-      display: flex;              /* flex only on mobile */
-      justify-content: center;
-      align-items: center;
-    }
-
-    .photo-text {
-      position: static;           /* cancel absolute */
-      margin: 0;
-      text-align: center;
-    }
+      .photo-text {
+        font-size: 16px;
+      }
     }
   </style>
 </head>
 <body>
   <div class="photo-box">
     <div class="photo-text">
-      <a href="mailto:Jenabessira@gmail.com"
-         style="color: black; text-decoration: none; display: block;">
-        Jenabessira@gmail.com
-      </a>
+      <a href="mailto:Jenabessira@gmail.com">Jenabessira@gmail.com</a>
+      <a href="https://www.instagram.com/jenniferabessira/" target="_blank" rel="noopener">Instagram</a>
+      <a href="https://www.facebook.com/jennifer.abessira" target="_blank" rel="noopener">Facebook</a>
     </div>
   </div>
 </body>
