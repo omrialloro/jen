@@ -451,7 +451,7 @@
     } else {
       const imgData = getRandomImageWithPath(data);
       if (!imgData) return;
-      fullUrl = `${imgData.folderName}/${imgData.title}/${imgData.file}`;
+      fullUrl = `${imgData.folderName}/${imgData.title}/${imgData.file}`.normalize("NFC");
     }
 
     if (!slideshowImg) {
@@ -558,7 +558,7 @@
 
         if (pdf) {
           const link = document.createElement("a");
-          link.href = `${folderName}/${title}/${pdf}`;
+          link.href = `${folderName}/${title}/${pdf}`.normalize("NFC");
           link.target = "_blank";
           link.textContent = pdf.replace(/\.pdf$/i, "");
           link.style.color = "blue";
@@ -581,7 +581,8 @@
             : null;
 
           imagesUrls.forEach((path, position) => {
-            const fullUrl = `${folderName}/${title}/${path}`;
+            // NFC: the server tells a composed "é" from a decomposed one, unlike macOS
+            const fullUrl = `${folderName}/${title}/${path}`.normalize("NFC");
             const info = webImages[fullUrl];
             const img = document.createElement("img");
 
