@@ -1,0 +1,357 @@
+/* Shared styles for the text pages (cv.html, press.html). Same frame as the home page. */
+
+@font-face {
+  font-family: 'League Spartan';
+  src: url('League_Spartan/LeagueSpartan-VariableFont_wght.ttf') format('truetype');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: 90px;
+}
+
+body {
+  background: white;
+  color: black;
+  font-family: 'League Spartan', sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 1.45;
+  overflow-x: hidden;
+}
+
+/* ---------- Frame (identical to index.html) ---------- */
+
+.vertical-strip {
+  position: fixed;
+  top: 0;
+  width: 70px;
+  height: 800px;
+  z-index: 10;
+}
+
+.left-strip { left: 0; background: red; }
+.right-strip { right: 0; background: blue; }
+
+.top-strip {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 70px;
+  width: 100%;
+  background: rgb(250, 220, 0);
+  z-index: 5;
+}
+
+/* ---------- Layout ---------- */
+
+.page {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 130px 130px 140px;
+}
+
+a {
+  color: black;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 40px;
+  margin-bottom: 70px;
+}
+
+.Name {
+  font-size: 1.4em;
+  font-weight: 700;
+}
+
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 26px;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+.site-nav a[aria-current="page"] {
+  color: blue;
+}
+
+h1 {
+  font-size: 2.6em;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin-bottom: 18px;
+}
+
+.intro {
+  color: rgb(60, 60, 60);
+  margin-bottom: 20px;
+}
+
+.intro a {
+  color: rgb(60, 60, 60);
+}
+
+.intro a:hover {
+  color: blue;
+}
+
+/* ---------- Sections: label on the left, entries on the right ---------- */
+
+.section {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  column-gap: 40px;
+  padding: 34px 0 40px;
+  border-top: 2px solid black;
+  margin-top: 30px;
+}
+
+.section h2 {
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  line-height: 1.5;
+  padding-top: 3px;
+}
+
+.entries {
+  list-style: none;
+}
+
+.entries li {
+  padding: 5px 0;
+  font-size: 1.05em;
+  text-wrap: pretty;
+}
+
+.entries i {
+  font-style: italic;
+}
+
+.entries .sub {
+  display: block;
+  font-size: 0.86em;
+  color: rgb(90, 90, 90);
+}
+
+/* dated entries: year column + text */
+.entries.dated li {
+  display: grid;
+  grid-template-columns: 6.6em minmax(0, 1fr);
+  column-gap: 14px;
+}
+
+.entries.dated .y {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+/* a new year starts a new group */
+.entries.dated li.new {
+  margin-top: 12px;
+}
+
+.entries.dated li.new:first-child {
+  margin-top: 0;
+}
+
+/* external links: marked with an arrow, blue on hover */
+.entries a::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.35em;
+  font-size: 0.8em;
+  color: blue;
+  text-decoration: none;
+}
+
+.entries a:hover {
+  color: blue;
+}
+
+/* ---------- Mobile ---------- */
+
+@media (max-width: 800px) {
+  .vertical-strip { width: 40px; }
+  .top-strip { width: 90%; }
+
+  .page {
+    padding: 100px 62px 100px;
+  }
+
+  .site-header {
+    margin-bottom: 44px;
+  }
+
+  h1 {
+    font-size: 2em;
+  }
+
+  .section {
+    grid-template-columns: 1fr;
+    row-gap: 16px;
+    padding: 24px 0 26px;
+  }
+
+  .entries li {
+    font-size: 1em;
+  }
+
+  .entries.dated li {
+    grid-template-columns: 3.2em minmax(0, 1fr);
+    column-gap: 10px;
+  }
+
+  .entries.dated .y {
+    white-space: normal;
+  }
+}
+
+/* ---------- Print (the CV page replaces the PDF) ---------- */
+
+@media print {
+  .vertical-strip, .top-strip, .site-nav { display: none; }
+
+  body { font-size: 11pt; }
+
+  .page {
+    max-width: none;
+    padding: 0;
+  }
+
+  .site-header { margin-bottom: 24pt; }
+
+  .section {
+    grid-template-columns: 1fr;
+    row-gap: 8pt;
+    padding: 12pt 0;
+    margin-top: 10pt;
+    border-top-width: 1pt;
+  }
+
+  .entries li {
+    padding: 2pt 0;
+    break-inside: avoid;
+  }
+
+  .entries a::after { content: none; }
+}
+
+/* ---------- Essay (the-intensity-of-images.html) ---------- */
+
+.essay {
+  max-width: 660px;
+}
+
+.essay .kicker {
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.essay h1 {
+  font-size: 2.6em;
+  line-height: 1.05;
+  margin-bottom: 26px;
+  text-wrap: balance;
+}
+
+.essay .byline {
+  color: rgb(60, 60, 60);
+  padding-bottom: 34px;
+  border-bottom: 2px solid black;
+  margin-bottom: 44px;
+}
+
+.essay .byline strong {
+  color: black;
+  font-weight: 700;
+}
+
+.essay .byline a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.essay .byline a::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.35em;
+  font-size: 0.8em;
+  color: blue;
+}
+
+.essay .byline a:hover {
+  color: blue;
+}
+
+.essay p.body {
+  font-size: 1.18em;
+  line-height: 1.62;
+  margin-bottom: 1.25em;
+  text-wrap: pretty;
+}
+
+.essay .tags {
+  list-style: none;
+  font-size: 1.18em;
+  line-height: 1.5;
+  font-style: italic;
+  margin: -0.35em 0 1.25em;
+  padding-left: 22px;
+  border-left: 2px solid blue;
+}
+
+.essay .tags li {
+  padding: 3px 0;
+}
+
+.essay .end {
+  margin-top: 54px;
+  padding-top: 22px;
+  border-top: 2px solid black;
+  font-size: 0.9em;
+  color: rgb(60, 60, 60);
+}
+
+/* title on a single line when the page is wide enough (it runs past the text column) */
+@media (min-width: 1100px) {
+  .essay h1 { white-space: nowrap; }
+}
+
+@media (max-width: 800px) {
+  .essay h1 { font-size: 2em; }
+  .essay p.body, .essay .tags { font-size: 1.06em; }
+  .essay .byline { padding-bottom: 24px; margin-bottom: 30px; }
+}
+
+@media print {
+  .essay { max-width: none; }
+  .essay p.body, .essay .tags { font-size: 11.5pt; }
+  .essay .byline a::after { content: none; }
+}
