@@ -297,6 +297,9 @@
   // latest Instagram posts (instagram/feed.json); empty = fall back to the site images
   let instagramPosts = [];
   let instagramIndex = 0;
+  // web/manifest.json: size of every exhibition image and whether a light web version exists
+  let webImages = {};
+  let imageObserver = null;
 
   const SECTION_KEYS = {
     "Projects": "projects",
@@ -564,24 +567,85 @@
         }
 
         if (Array.isArray(imagesUrls)) {
-          imagesUrls.forEach(path => {
+          // images are fetched shortly before they scroll into view, not all at once
+          if (imageObserver) imageObserver.disconnect();
+          imageObserver = "IntersectionObserver" in window
+            ? new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                  if (!entry.isIntersecting) return;
+                  imageObserver.unobserve(entry.target);
+                  delete entry.target.dataset.pending;
+                  entry.target.startLoading();
+                });
+              }, { root: rightDiv, rootMargin: "1500px 0px" })
+            : null;
+
+          imagesUrls.forEach((path, position) => {
             const fullUrl = `${folderName}/${title}/${path}`;
+            const info = webImages[fullUrl];
             const img = document.createElement("img");
 
-            img.src = fullUrl;
+            img.decoding = "async";
             img.style.display = "block";
             img.style.marginBottom = "100px";
             img.style.cursor = "pointer";
+            img.onclick = () => window.open(fullUrl, "_blank"); // always the original file
 
-            img.addEventListener("load", () => {
-              img.style.maxWidth = "none";
-              img.style.width =
-                img.naturalWidth > img.naturalHeight ? "80%" : "50%";
-              img.style.height = "auto";
-            });
+            if (!info) {
+              // image unknown to the manifest: original behaviour
+              img.src = fullUrl;
+              img.addEventListener("load", () => {
+                img.style.maxWidth = "none";
+                img.style.width =
+                  img.naturalWidth > img.naturalHeight ? "80%" : "50%";
+                img.style.height = "auto";
+              });
+              rightDiv.appendChild(img);
+              return;
+            }
 
-            img.onclick = () => window.open(fullUrl, "_blank");
+            // the size is known: the place is reserved before the file arrives
+            const landscape = info.w > info.h;
+            img.width = info.w;
+            img.height = info.h;
+            img.alt = `Jennifer Abessira, ${title}${year ? `, ${year}` : ""} (${position + 1}/${imagesUrls.length})`;
+            img.style.maxWidth = "none";
+            img.style.width = landscape ? "80%" : "50%";
+            img.style.height = "auto";
+
+            // info.a: light AVIF version (1600 px), info.b: large-screen version (2560 px).
+            // The browser picks the smallest file that is sharp on the visitor's screen;
+            // when no web version exists the original is shown as it is.
+            let source = fullUrl;
+            let srcset = "";
+            if (info.a) {
+              const url = p => p.split("/").map(encodeURIComponent).join("/"); // spaces and commas break srcset
+              source = `web/${fullUrl}.1600.avif`;
+              srcset = `${url(source)} ${info.a}w, ` +
+                (info.b ? `${url(`web/${fullUrl}.2560.avif`)} ${info.b}w` : `${url(fullUrl)} ${info.w}w`);
+              img.sizes = landscape ? "(max-width: 768px) 64vw, 48vw" : "(max-width: 768px) 40vw, 30vw";
+            }
+
+            const start = () => {
+              if (srcset) img.srcset = srcset;
+              img.src = source;
+            };
+            img.onerror = () => {
+              // browser without AVIF, or web version missing: back to the original
+              img.onerror = null;
+              img.removeAttribute("srcset");
+              img.removeAttribute("sizes");
+              img.src = fullUrl;
+            };
+
             rightDiv.appendChild(img);
+            if (position < 2 || !imageObserver) {
+              start();
+            } else {
+              img.dataset.pending = "1";
+              img.startLoading = start;
+              imageObserver.observe(img);
+            }
           });
         }
 
@@ -688,10 +752,16 @@
     .then(feed => (feed && Array.isArray(feed.posts) ? feed.posts.filter(p => p && p.image) : []))
     .catch(() => []);
 
-  Promise.all([fetch("data.json").then(res => res.json()), instagramFeed])
-    .then(([json, posts]) => {
+  // web/manifest.json is optional too: without it the pages load the original files
+  const webManifest = fetch("web/manifest.json")
+    .then(res => (res.ok ? res.json() : {}))
+    .catch(() => ({}));
+
+  Promise.all([fetch("data.json").then(res => res.json()), instagramFeed, webManifest])
+    .then(([json, posts, manifest]) => {
       data = json;
       instagramPosts = posts;
+      webImages = manifest || {};
 
       prepareSection("Projects", document.getElementById("projectsSub"), data.projects);
       prepareSection("Solo Exhibitions", document.getElementById("soloSub"), data.Exhibitions);
