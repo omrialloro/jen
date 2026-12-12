@@ -1,4 +1,4 @@
 User-agent: *
 Disallow:
 
-Sitemap: https://jenabessira.com/sitemap.xml
+Sitemap: https://jenniferabessira.com/sitemap.xml
