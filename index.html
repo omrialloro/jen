@@ -764,7 +764,7 @@
         addMobileHomeLink();
         highlightElement(a); // 🔵 blue marking on selected link
 
-        const { title, place, year, imagesUrls, videos, pdf } = dataArray[index];
+        const { title, place, year, imagesUrls, videos, pdf, videosFirst } = dataArray[index];
 
         if (title) {
           const t = document.createElement("div");
@@ -800,6 +800,9 @@
           link.style.fontSize = "0.9em";
           rightDiv.appendChild(link);
         }
+
+        // "videosFirst" in data.json: the film opens the page instead of closing it
+        if (videosFirst) appendVideos(videos);
 
         if (Array.isArray(imagesUrls)) {
           imagesUrls.forEach((path, position) => {
@@ -870,7 +873,7 @@
           });
         }
 
-        appendVideos(videos);
+        if (!videosFirst) appendVideos(videos);
       };
     });
   }
