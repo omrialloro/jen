@@ -147,6 +147,7 @@
     }
 
     .right .video-frame img,
+    .video-frame video,
     .video-frame iframe {
       position: absolute;
       top: 0;
@@ -168,6 +169,7 @@
     }
 
     /* a player that is still loading stays hidden under the poster and lets the clicks through */
+    .video-frame video:not(.ready),
     .video-frame iframe:not(.ready) {
       pointer-events: none;
     }
@@ -810,6 +812,12 @@
     if (typeof url !== "string") return null;
     const title = (entry && entry.title) || "";
 
+    // a film hosted on the site: { url: "videos/name.mp4", w, h, duration, poster: "videos/name" }
+    if (/^(?!https?:)[^?#]+\.(mp4|webm)$/i.test(url)) {
+      const { w, h, duration, poster } = entry;
+      return { provider: "file", src: url, key: `file/${url}`, title, info: { w, h, duration, poster } };
+    }
+
     const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/);
     if (vimeo) {
       return { provider: "vimeo", id: vimeo[1], hash: vimeo[2] || "", key: `vimeo/${vimeo[1]}`, title };
@@ -897,6 +905,24 @@
     clearTimeout(tile.timer);
     if (tile.player || !tile.frame.isConnected) return;
     if (playerObserver) playerObserver.unobserve(tile.frame);
+
+    if (tile.video.provider === "file") {
+      // the browser's own player: only the first bytes are fetched until the visitor presses play
+      const film = document.createElement("video");
+      film.controls = true;
+      film.playsInline = true;
+      film.preload = "metadata";
+      film.title = tile.title || "Video";
+      if (tile.video.info.poster) film.poster = `${tile.video.info.poster}.jpg`;
+      film.addEventListener("loadedmetadata", () => {
+        revealPlayer(tile);
+        if (tile.wantsPlay) film.play().catch(() => {});
+      }, { once: true });
+      film.src = tile.video.src;
+      tile.frame.appendChild(film);
+      tile.player = film;
+      return;
+    }
 
     const player = document.createElement("iframe");
     player.title = tile.title || "Video";
@@ -987,7 +1013,7 @@
 
     frame.addEventListener("click", () => playVideo(tile));
 
-    const known = videoInfo[video.key];
+    const known = videoInfo[video.key] || video.info;
     if (known) {
       describeVideo(tile, known);
     } else if (video.provider === "vimeo") {
