@@ -234,8 +234,10 @@
       background-color: transparent;
     }
 
+    /* !important: some links carry their own colour (grey submenu, inline styles) */
     a:hover {
       text-decoration: underline;
+      color: #0000ff !important;
     }
 
     .Name {
@@ -288,23 +290,23 @@
       gap: 5px;
     }
 
-    .hamburger {
-      position: fixed;
-      top: 15px;
-      left: 45px;
-      width: 30px;
-      height: 24px;
+    /* phone: the slideshow sits under the menu instead of behind it */
+    .mobile-slideshow {
       display: none;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      z-index: 1000;
     }
 
-    .hamburger div {
-      height: 4px;
-      background-color: black;
-      border-radius: 2px;
+    @media (max-width: 768px) {
+      .mobile-slideshow {
+        display: block;
+        margin-top: 30px;
+        /* stays clear of the blue strip on the right */
+        width: min(100%, calc(82vw - 56px));
+      }
+
+      .mobile-slideshow img {
+        display: block;
+        height: auto;
+      }
     }
 
     @media (max-width: 600px) {
@@ -320,12 +322,6 @@
 </head>
 
 <body>
-  <div class="hamburger">
-    <div></div>
-    <div></div>
-    <div></div>
-  </div>
-
   <div class="vertical-strip left-strip"></div>
   <div class="vertical-strip right-strip"></div>
   <div class="top-strip"></div>
@@ -336,7 +332,7 @@
     <div style="margin-bottom: 20px;">
       <a class="Name" href="index.html">Jennifer Abessira</a>
 
-      <div style="font-size: 0.75em; margin-top: 6px; margin-left: 3px;">
+      <div style="font-size: 0.9em; margin-top: 6px; margin-left: 3px;">
         <a
           href="the-intensity-of-images"
           style="color: rgb(60,60,60); text-decoration: none; font-style: italic;"
@@ -370,14 +366,16 @@
       <a style="font-size: 0.9em; font-weight: 700;" class="menu-lindk" href="contact.html">Contact</a>
       <a style="font-size: 0.9em; font-weight: 700;" class="menu-lindk" href="https://www.instagram.com/jenniferabessira/">Instagram</a>
     </div>
+
+    <div id="mobileSlideshow" class="mobile-slideshow"></div>
   </div>
 <script>
   // ------------------------------
   // GLOBALS
   // ------------------------------
   const rightDiv = document.querySelector(".split.right");
-  const hamburger = document.querySelector(".hamburger");
   const exhibitions = document.querySelector(".exhibitions");
+  const mobileSlot = document.getElementById("mobileSlideshow");
 
   let data = {};
   let slideshowTimer = null;
@@ -420,24 +418,62 @@
     if (isMobileBySize()) {
       exhibitions.style.left = "18%";
       rightDiv.style.width = "100%";
-      if (hamburger) hamburger.style.display = "flex";
     } else {
       exhibitions.style.left = "8%";
       rightDiv.style.width = "80%";
-      if (hamburger) hamburger.style.display = "none";
       exhibitions.style.display = "flex";
     }
+
+    // the window crossed the phone width: the slideshow follows to its other place
+    if (slideshowImg && slideshowImg.parentNode !== slideshowHome()) {
+      slideshowHome().appendChild(slideshowImg);
+      sizeSlideshowImage();
+    }
+  }
+
+  // where the home slideshow lives: under the menu on a phone, in the right pane otherwise
+  function slideshowHome() {
+    return isMobileBySize() && mobileSlot ? mobileSlot : rightDiv;
+  }
+
+  // whole image, never cropped: only the width changes with the orientation
+  function sizeSlideshowImage() {
+    const img = slideshowImg;
+    if (!img || !img.naturalWidth) return;
+    const landscape = img.naturalWidth > img.naturalHeight;
+    const underMenu = img.parentNode === mobileSlot;
+    img.style.maxWidth = "none";
+    img.style.height = "auto";
+    img.style.width = underMenu ? (landscape ? "100%" : "80%") : (landscape ? "80%" : "50%");
+    img.style.marginBottom = underMenu ? "40px" : "100px";
   }
 
   applyMobileLayout();
   window.addEventListener("resize", applyMobileLayout);
 
-  if (hamburger) {
-    hamburger.addEventListener("click", () => {
-      if (exhibitions) exhibitions.style.display = "flex";
-      hamburger.style.display = "none";
-      clearRightDiv();
-    });
+  // back to the home: the menu, with the slideshow (under it on a phone)
+  function goHome() {
+    if (exhibitions) exhibitions.style.display = "flex";
+    if (location.hash) history.pushState(null, "", location.pathname + location.search);
+    clearRightDiv();
+    stopRandomSlideshow();
+    startRandomSlideshow();
+  }
+
+  // on a phone an open page hides the menu: the artist's name on top leads back to it
+  function addMobileHomeLink() {
+    if (!isMobileBySize()) return;
+    const home = document.createElement("a");
+    home.className = "Name";
+    home.href = "index.html";
+    home.textContent = "Jennifer Abessira";
+    home.style.width = "250px";
+    home.style.marginBottom = "24px";
+    home.onclick = (e) => {
+      e.preventDefault();
+      goHome();
+    };
+    rightDiv.appendChild(home);
   }
 
   // ------------------------------
@@ -475,6 +511,7 @@
     clearInterval(slideshowTimer);
     slideshowTimer = null;
     slideshowImg = null;
+    if (mobileSlot) mobileSlot.innerHTML = "";
   }
 
   function restartSlideshow() {
@@ -578,19 +615,16 @@
       slideshowImg.style.cursor = "pointer";
       slideshowImg.style.marginBottom = "100px";
 
-      // whole image, never cropped: only the width changes with the orientation
       const img = slideshowImg;
       img.addEventListener("load", () => {
-        img.style.maxWidth = "none";
-        img.style.width = img.naturalWidth > img.naturalHeight ? "80%" : "50%";
-        img.style.height = "auto";
+        if (img === slideshowImg) sizeSlideshowImage();
       });
 
       img.addEventListener("click", () => {
         if (img.dataset.link) window.open(img.dataset.link, "_blank", "noopener");
       });
 
-      rightDiv.appendChild(slideshowImg);
+      slideshowHome().appendChild(slideshowImg);
     }
 
     slideshowImg.dataset.link = link;
@@ -601,6 +635,8 @@
   function startRandomSlideshow() {
     clearInterval(slideshowTimer);
     currentInterval = SLIDE_INTERVAL;
+    // on a phone the home is the menu, with the slideshow under it
+    if (isMobileBySize() && exhibitions) exhibitions.style.display = "flex";
     shuffle(instagramPosts);
     instagramIndex = 0;
     showRandomImage();
@@ -630,10 +666,9 @@
         e.preventDefault();
         stopRandomSlideshow();
 
-        // Mobile behavior: hide menu, show hamburger
+        // Mobile behavior: the page replaces the menu
         if (isMobileBySize()) {
           if (exhibitions) exhibitions.style.display = "none";
-          if (hamburger) hamburger.style.display = "flex";
         }
 
         if (sectionKey) {
@@ -644,6 +679,7 @@
         }
 
         clearRightDiv();
+        addMobileHomeLink();
         highlightElement(a); // 🔵 blue marking on selected link
 
         const { title, place, year, imagesUrls, videos, pdf } = dataArray[index];
@@ -1004,11 +1040,11 @@
   function showVideosSection(videos) {
     stopRandomSlideshow();
     clearRightDiv();
+    addMobileHomeLink();
 
-    // Mobile: hide menu, show hamburger
+    // Mobile: the page replaces the menu
     if (isMobileBySize()) {
       if (exhibitions) exhibitions.style.display = "none";
-      if (hamburger) hamburger.style.display = "flex";
     }
 
     highlightElement(document.getElementById("videosLink")); // 🔵 mark Videos when active
@@ -1092,6 +1128,8 @@
       // on a phone the menu fills the screen: a page only opens when the address names one
       if (!isMobileBySize() || location.hash.length > 1) {
         openFromHash();
+      } else {
+        startRandomSlideshow(); // under the menu
       }
 
     })
