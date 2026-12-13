@@ -116,6 +116,96 @@
       height: auto;
     }
 
+    /* Videos: a poster in a frame of the right proportions, the player comes later */
+    .video {
+      --ratio: 1.7778;
+      width: 100%;
+      /* the whole video stays visible: tall formats are limited by the height of the screen */
+      max-width: max(240px, calc((100vh - 190px) * var(--ratio)));
+      margin: 0 0 100px;
+    }
+
+    @supports (height: 100svh) {
+      .video {
+        max-width: max(240px, calc((100svh - 190px) * var(--ratio)));
+      }
+    }
+
+    /* on a phone the page runs from one coloured strip to the other: the videos keep a margin */
+    @media (max-width: 768px) {
+      .video {
+        width: 88%;
+      }
+    }
+
+    .video-frame {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      overflow: hidden;
+      background: rgb(242,242,242);
+      cursor: pointer;
+    }
+
+    .right .video-frame img,
+    .video-frame iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      border: 0;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+    }
+
+    .right .video-frame img {
+      object-fit: cover;
+    }
+
+    .right .video-frame .ready {
+      opacity: 1;
+    }
+
+    /* a player that is still loading stays hidden under the poster and lets the clicks through */
+    .video-frame iframe:not(.ready) {
+      pointer-events: none;
+    }
+
+    /* clicked before the player was there: a discreet sign that it is coming */
+    .video-frame.waiting::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 30px;
+      height: 30px;
+      margin: -15px 0 0 -15px;
+      border: 2px solid rgba(255,255,255,0.4);
+      border-top-color: white;
+      border-radius: 50%;
+      filter: drop-shadow(0 0 2px rgba(0,0,0,0.45));
+      animation: video-wait 0.8s linear infinite;
+      pointer-events: none;
+    }
+
+    @keyframes video-wait {
+      to { transform: rotate(360deg); }
+    }
+
+    .video figcaption {
+      margin-top: 14px;
+      font-size: 0.9em;
+      line-height: 1.3;
+    }
+
+    .video figcaption span {
+      display: block;
+      margin-top: 3px;
+      font-size: 0.88em;
+      color: rgb(110,110,110);
+    }
+
     .exhibitions {
       position: absolute;
       width: 300px;
@@ -271,7 +361,8 @@
       <div id="projectsSub" class="submenu"></div>
     </div>
 
-    <a id="videos" class="menu-link" href="#videos">Videos</a>
+    <!-- the id differs from the #videos address: otherwise the browser draws a focus ring around the link on arrival -->
+    <a id="videosLink" class="menu-link" href="#videos">Videos</a>
 
     <div class="info">
       <a style="font-size: 0.9em; font-weight: 700;" class="menu-linkd" href="cv">CV</a>
@@ -299,7 +390,10 @@
   let instagramIndex = 0;
   // web/manifest.json: size of every exhibition image and whether a light web version exists
   let webImages = {};
-  let imageObserver = null;
+  // videos/manifest.json: size, title, duration and local poster of every video
+  let videoInfo = {};
+  let lazyObserver = null; // images and posters about to scroll into view
+  let playerObserver = null; // videos that are on screen
 
   const SECTION_KEYS = {
     "Projects": "projects",
@@ -350,8 +444,31 @@
   // BASIC HELPERS
   // ------------------------------
   function clearRightDiv() {
+    if (lazyObserver) lazyObserver.disconnect();
+    if (playerObserver) playerObserver.disconnect();
     rightDiv.innerHTML = "";
     rightDiv.scrollTop = 0;
+  }
+
+  // images and video posters are fetched shortly before they scroll into view, not all at once
+  function loadWhenNear(el, start) {
+    if (!("IntersectionObserver" in window)) {
+      start();
+      return;
+    }
+    if (!lazyObserver) {
+      lazyObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (!entry.isIntersecting) return;
+          lazyObserver.unobserve(entry.target);
+          delete entry.target.dataset.pending;
+          entry.target.startLoading();
+        });
+      }, { root: rightDiv, rootMargin: "1500px 0px" });
+    }
+    el.dataset.pending = "1";
+    el.startLoading = start;
+    lazyObserver.observe(el);
   }
 
   function stopRandomSlideshow() {
@@ -367,7 +484,7 @@
 
   // highlight helpers (blue marking)
   function resetAllHighlights() {
-    document.querySelectorAll(".submenu a, #videos").forEach(el => {
+    document.querySelectorAll(".submenu a, #videosLink").forEach(el => {
       el.style.color = "";
     });
   }
@@ -567,19 +684,6 @@
         }
 
         if (Array.isArray(imagesUrls)) {
-          // images are fetched shortly before they scroll into view, not all at once
-          if (imageObserver) imageObserver.disconnect();
-          imageObserver = "IntersectionObserver" in window
-            ? new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                  if (!entry.isIntersecting) return;
-                  imageObserver.unobserve(entry.target);
-                  delete entry.target.dataset.pending;
-                  entry.target.startLoading();
-                });
-              }, { root: rightDiv, rootMargin: "1500px 0px" })
-            : null;
-
           imagesUrls.forEach((path, position) => {
             // NFC: the server tells a composed "é" from a decomposed one, unlike macOS
             const fullUrl = `${folderName}/${title}/${path}`.normalize("NFC");
@@ -640,43 +744,263 @@
             };
 
             rightDiv.appendChild(img);
-            if (position < 2 || !imageObserver) {
+            if (position < 2) {
               start();
             } else {
-              img.dataset.pending = "1";
-              img.startLoading = start;
-              imageObserver.observe(img);
+              loadWhenNear(img, start);
             }
           });
         }
 
-        if (Array.isArray(videos)) {
-          videos.forEach(el => {
-            const frame = document.createElement("iframe");
-            frame.style.width = "100%";
-            frame.style.aspectRatio = "16/9";
-            frame.style.marginBottom = "100px";
-            frame.allowFullscreen = true;
-
-            const vimeoMatch = el.url.match(/vimeo\.com\/(\d+)/);
-            const youtubeMatch = el.url.match(/(?:v=|youtu\.be\/)([^&]+)/);
-
-            if (vimeoMatch) {
-              frame.src = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-            } else if (youtubeMatch) {
-              frame.src = `https://www.youtube-nocookie.com/embed/${youtubeMatch[1]}`;
-            }
-
-            rightDiv.appendChild(frame);
-          });
-        }
+        appendVideos(videos);
       };
     });
   }
 
   // ------------------------------
-  // VIDEO SECTION
+  // VIDEOS
   // ------------------------------
+  // Shared by the Videos section and the exhibition pages. A video first shows its poster,
+  // in a frame of its real proportions. The player itself is heavy: it is only created once
+  // the video has stayed on screen for a moment, so scrolling past a video costs nothing.
+  const PLAYER_DELAY = 300; // ms on screen before the player is created
+  const PLAYER_VISIBLE = 0.35; // share of the video that must be on screen
+  const PLAYER_TIMEOUT = 6000; // ms after which a silent Vimeo player is shown anyway
+  const VIMEO_PLAYER = "https://player.vimeo.com";
+
+  // entry: a link, or { title, url } as in data.json
+  function parseVideo(entry) {
+    const url = typeof entry === "string" ? entry : entry && entry.url;
+    if (typeof url !== "string") return null;
+    const title = (entry && entry.title) || "";
+
+    const vimeo = url.match(/vimeo\.com\/(?:video\/)?(\d+)(?:\/([0-9a-f]+))?/);
+    if (vimeo) {
+      return { provider: "vimeo", id: vimeo[1], hash: vimeo[2] || "", key: `vimeo/${vimeo[1]}`, title };
+    }
+
+    const youtube = url.match(/(?:[?&]v=|youtu\.be\/|\/embed\/|\/shorts\/)([\w-]{11})/);
+    if (youtube) {
+      return { provider: "youtube", id: youtube[1], key: `youtube/${youtube[1]}`, title };
+    }
+
+    return null; // a link that cannot be played here
+  }
+
+  function playerUrl(video, { autoplay, plain }) {
+    const params = [];
+    let base;
+
+    if (video.provider === "vimeo") {
+      base = `https://player.vimeo.com/video/${video.id}`;
+      if (video.hash) params.push(`h=${video.hash}`);
+      // the title is already written under the video
+      if (plain) params.push("title=0", "byline=0", "portrait=0");
+    } else {
+      base = `https://www.youtube-nocookie.com/embed/${video.id}`;
+    }
+
+    if (autoplay) params.push("autoplay=1");
+    return params.length ? `${base}?${params.join("&")}` : base;
+  }
+
+  function formatDuration(seconds) {
+    if (!seconds) return "";
+    const s = Math.round(seconds);
+    const rest = `${Math.floor((s % 3600) / 60)}:${String(s % 60).padStart(2, "0")}`;
+    return s >= 3600 ? `${Math.floor(s / 3600)}:${rest.padStart(5, "0")}` : rest;
+  }
+
+  // info: { w, h, title, duration, poster } from the manifest, or the same read from the platform
+  function describeVideo(tile, info) {
+    const { figure, frame, caption } = tile;
+
+    if (info.w && info.h) {
+      figure.style.setProperty("--ratio", (info.w / info.h).toFixed(4));
+      frame.style.aspectRatio = `${info.w} / ${info.h}`;
+    }
+    tile.title = tile.title || info.title || "";
+    if (tile.player) tile.player.title = tile.title || "Video";
+
+    // poster: local AVIF (JPEG where AVIF is unknown), or the platform's own picture
+    const posterUrl = info.poster ? `${info.poster}.jpg` : info.remotePoster;
+    if (posterUrl) {
+      const picture = document.createElement("picture");
+      const img = document.createElement("img");
+      img.alt = tile.title;
+      img.decoding = "async";
+      img.addEventListener("load", () => img.classList.add("ready"));
+      picture.appendChild(img);
+      frame.insertBefore(picture, frame.firstChild);
+
+      loadWhenNear(img, () => {
+        if (info.poster) {
+          const avif = document.createElement("source");
+          avif.type = "image/avif";
+          avif.srcset = `${info.poster}.avif`;
+          picture.insertBefore(avif, img);
+        }
+        img.src = posterUrl;
+      });
+    }
+
+    if (caption) {
+      // "Title | detail" on Vimeo: the title, then the detail and the duration in grey
+      const [main, ...details] = tile.title.split(" | ");
+      const meta = [details.join(" | "), formatDuration(info.duration)].filter(Boolean).join(" · ");
+      caption.textContent = main;
+      if (meta) {
+        const span = document.createElement("span");
+        span.textContent = meta;
+        caption.appendChild(span);
+      }
+    }
+  }
+
+  function mountPlayer(tile, autoplay) {
+    clearTimeout(tile.timer);
+    if (tile.player || !tile.frame.isConnected) return;
+    if (playerObserver) playerObserver.unobserve(tile.frame);
+
+    const player = document.createElement("iframe");
+    player.title = tile.title || "Video";
+    player.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+    player.allowFullscreen = true;
+    player.addEventListener("load", () => {
+      if (tile.video.provider !== "vimeo") {
+        revealPlayer(tile);
+        return;
+      }
+      // Vimeo first shows a black waiting screen: the poster stays in front until the player
+      // says it is ready (see the "message" listener), or after a while if it never does
+      clearTimeout(tile.fallback);
+      tile.fallback = setTimeout(() => revealPlayer(tile), PLAYER_TIMEOUT);
+    });
+    player.src = playerUrl(tile.video, { autoplay, plain: Boolean(tile.caption) });
+    tile.frame.appendChild(player);
+    tile.player = player;
+  }
+
+  function revealPlayer(tile) {
+    clearTimeout(tile.fallback);
+    if (!tile.player || tile.player.classList.contains("ready")) return;
+    tile.player.classList.add("ready");
+    tile.frame.classList.remove("waiting");
+
+    // the visitor clicked while the player was loading: it starts as soon as it is there
+    if (tile.wantsPlay && tile.video.provider === "vimeo") {
+      tile.player.contentWindow.postMessage({ method: "play" }, VIMEO_PLAYER);
+    }
+  }
+
+  // a click does not wait for the video to have stayed on screen: the player comes right away
+  function playVideo(tile) {
+    if (tile.player && tile.player.classList.contains("ready")) return;
+    tile.wantsPlay = true;
+    tile.frame.classList.add("waiting");
+    mountPlayer(tile, true);
+  }
+
+  window.addEventListener("message", (event) => {
+    if (event.origin !== VIMEO_PLAYER) return;
+    let message = event.data;
+    if (typeof message === "string") {
+      try { message = JSON.parse(message); } catch (e) { return; }
+    }
+    if (!message || message.event !== "ready") return;
+
+    rightDiv.querySelectorAll(".video-frame iframe").forEach(player => {
+      if (player.contentWindow === event.source) revealPlayer(player.parentNode.videoTile);
+    });
+  });
+
+  function watchVideo(tile) {
+    if (!("IntersectionObserver" in window)) {
+      mountPlayer(tile, false);
+      return;
+    }
+    if (!playerObserver) {
+      playerObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const seen = entry.target.videoTile;
+          clearTimeout(seen.timer);
+          if (entry.intersectionRatio >= PLAYER_VISIBLE - 0.05) {
+            seen.timer = setTimeout(() => mountPlayer(seen, false), PLAYER_DELAY);
+          }
+        });
+      }, { threshold: PLAYER_VISIBLE });
+    }
+    playerObserver.observe(tile.frame);
+  }
+
+  function createVideo(entry, withCaption) {
+    const video = parseVideo(entry);
+    if (!video) return null;
+
+    const figure = document.createElement("figure");
+    figure.className = "video";
+    const frame = document.createElement("div");
+    frame.className = "video-frame";
+    figure.appendChild(frame);
+
+    const tile = { video, figure, frame, caption: null, title: video.title, player: null, timer: 0, fallback: 0, wantsPlay: false };
+    frame.videoTile = tile;
+    if (withCaption || video.title) {
+      tile.caption = figure.appendChild(document.createElement("figcaption"));
+    }
+
+    frame.addEventListener("click", () => playVideo(tile));
+
+    const known = videoInfo[video.key];
+    if (known) {
+      describeVideo(tile, known);
+    } else if (video.provider === "vimeo") {
+      // not in the manifest yet (video added since): Vimeo gives its size, title and poster
+      const page = `https://vimeo.com/${video.id}${video.hash ? `/${video.hash}` : ""}`;
+      describeVideo(tile, {});
+      fetch(`https://vimeo.com/api/oembed.json?url=${encodeURIComponent(page)}`)
+        .then(res => (res.ok ? res.json() : null))
+        .then(d => {
+          if (!d || !d.width || !d.height) return;
+          describeVideo(tile, { w: d.width, h: d.height, title: d.title, duration: d.duration, remotePoster: d.thumbnail_url });
+        })
+        .catch(() => {});
+    } else {
+      describeVideo(tile, { remotePoster: `https://i.ytimg.com/vi/${video.id}/hqdefault.jpg` });
+    }
+
+    return tile;
+  }
+
+  // adds the videos to the page; returns how many could be shown
+  function appendVideos(entries, withCaption = false) {
+    if (!Array.isArray(entries)) return 0;
+    let count = 0;
+
+    entries.forEach(entry => {
+      const tile = createVideo(entry, withCaption);
+      if (!tile) return;
+      rightDiv.appendChild(tile.figure);
+      watchVideo(tile);
+      count++;
+    });
+
+    return count;
+  }
+
+  // opens the connections to Vimeo ahead of the first player
+  let vimeoWarm = false;
+  function warmUpVimeo() {
+    if (vimeoWarm) return;
+    vimeoWarm = true;
+    [VIMEO_PLAYER, "https://f.vimeocdn.com", "https://i.vimeocdn.com"].forEach(href => {
+      const link = document.createElement("link");
+      link.rel = "preconnect";
+      link.href = href;
+      document.head.appendChild(link);
+    });
+  }
+
   function showVideosSection(videos) {
     stopRandomSlideshow();
     clearRightDiv();
@@ -687,31 +1011,12 @@
       if (hamburger) hamburger.style.display = "flex";
     }
 
-    const videosBtn = document.getElementById("videos");
-    highlightElement(videosBtn); // 🔵 mark Videos when active
+    highlightElement(document.getElementById("videosLink")); // 🔵 mark Videos when active
+    warmUpVimeo();
 
-    if (!Array.isArray(videos) || videos.length === 0) {
+    if (!appendVideos(videos, true)) {
       rightDiv.textContent = "No videos yet.";
-      return;
     }
-
-    videos.forEach(url => {
-      const frame = document.createElement("iframe");
-      frame.style.width = "100%";
-      frame.style.aspectRatio = "16/9";
-      frame.style.marginBottom = "100px";
-
-      const vimeoMatch = url.match(/vimeo\.com\/(\d+)/);
-      const yMatch = url.match(/(?:v=|youtu\.be\/)([^&]+)/);
-
-      if (vimeoMatch) {
-        frame.src = `https://player.vimeo.com/video/${vimeoMatch[1]}`;
-      } else if (yMatch) {
-        frame.src = `https://www.youtube-nocookie.com/embed/${yMatch[1]}`;
-      }
-
-      rightDiv.appendChild(frame);
-    });
   }
 
   // ------------------------------
@@ -758,27 +1063,35 @@
     .then(res => (res.ok ? res.json() : {}))
     .catch(() => ({}));
 
-  Promise.all([fetch("data.json").then(res => res.json()), instagramFeed, webManifest])
-    .then(([json, posts, manifest]) => {
+  // videos/manifest.json is optional as well: without it Vimeo is asked for the size of each video
+  const videoManifest = fetch("videos/manifest.json")
+    .then(res => (res.ok ? res.json() : {}))
+    .catch(() => ({}));
+
+  Promise.all([fetch("data.json").then(res => res.json()), instagramFeed, webManifest, videoManifest])
+    .then(([json, posts, manifest, videos]) => {
       data = json;
       instagramPosts = posts;
       webImages = manifest || {};
+      videoInfo = videos || {};
 
       prepareSection("Projects", document.getElementById("projectsSub"), data.projects);
       prepareSection("Solo Exhibitions", document.getElementById("soloSub"), data.Exhibitions);
       prepareSection("Selected Group Exhibitions", document.getElementById("groupSub"), data.Group);
 
-      const videosBtn = document.getElementById("videos");
+      const videosBtn = document.getElementById("videosLink");
       if (videosBtn) {
         videosBtn.onclick = (e) => {
           e.preventDefault();
-          history.pushState(null, "", "#videos");
+          if (location.hash !== "#videos") history.pushState(null, "", "#videos");
           showVideosSection(data.videos || []);
         };
+        // the pointer is on its way to the link: Vimeo is contacted before the click
+        videosBtn.addEventListener("pointerenter", warmUpVimeo, { once: true });
       }
-      if(!isMobileBySize()){
-              openFromHash();
-
+      // on a phone the menu fills the screen: a page only opens when the address names one
+      if (!isMobileBySize() || location.hash.length > 1) {
+        openFromHash();
       }
 
     })
