@@ -2,7 +2,8 @@
 
 @font-face {
   font-family: 'League Spartan';
-  src: url('League_Spartan/LeagueSpartan-VariableFont_wght.ttf') format('truetype');
+  src: url('League_Spartan/LeagueSpartan-VariableFont_wght.woff2') format('woff2'),
+       url('League_Spartan/LeagueSpartan-VariableFont_wght.ttf') format('truetype');
   font-weight: 100 900;
   font-style: normal;
   font-display: swap;
@@ -355,4 +356,106 @@ h1 {
   .essay { max-width: none; }
   .essay p.body, .essay .tags { font-size: 11.5pt; }
   .essay .byline a::after { content: none; }
+}
+
+/* ---------- Work pages (work/*.html, written by tools/build-site.py) ---------- */
+
+.work .kicker {
+  font-size: 0.8em;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  margin-bottom: 22px;
+}
+
+.work h1 {
+  text-wrap: balance;
+}
+
+.work .byline {
+  max-width: 660px;
+  color: rgb(60, 60, 60);
+  margin-bottom: 12px;
+}
+
+.work .doc a {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+.work .doc a::after {
+  content: "\2197";
+  display: inline-block;
+  margin-left: 0.35em;
+  font-size: 0.8em;
+  color: blue;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 70px;
+  margin-top: 40px;
+  padding-top: 50px;
+  border-top: 2px solid black;
+}
+
+.gallery a {
+  display: block;
+}
+
+/* same rule as the home page: whole image, only the width changes with the orientation */
+.gallery a.wide { width: min(100%, 720px); }
+.gallery a.tall { width: min(64%, 460px); }
+
+.gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.film {
+  width: min(100%, 720px);
+  background: rgb(242, 242, 242);
+}
+
+.film.tall {
+  width: min(64%, 380px);
+}
+
+.film iframe,
+.film video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px 30px;
+  margin-top: 70px;
+  padding-top: 22px;
+  border-top: 2px solid black;
+  font-size: 0.9em;
+  font-weight: 700;
+}
+
+/* links to the site's own pages carry no "external" arrow */
+.entries a.in::after,
+.work .doc a.in::after {
+  content: none;
+}
+
+@media (max-width: 800px) {
+  .gallery { gap: 44px; padding-top: 34px; }
+  .gallery a.tall, .film.tall { width: 78%; }
+}
+
+@media print {
+  .pager { display: none; }
 }
